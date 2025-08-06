@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .error { color: red; font-size: 14px; }
+    input { margin-bottom: 10px; display: block; }
+    button:disabled { background-color: #ccc; }
+  </style>
+</head>
+<body>
+
+  <h2>Student Registration Form</h2>
+
+  <form id="regForm">
+    <label>Name:</label>
+    <input type="text" id="name" oninput="validateForm()">
+    <span id="nameError" class="error"></span>
+
+    <label>Email:</label>
+    <input type="email" id="email" oninput="validateForm()">
+    <span id="emailError" class="error"></span>
+
+    <label>Contact Number:</label>
+    <input type="text" id="contact" oninput="validateForm()">
+    <span id="contactError" class="error"></span>
+
+    <button type="submit" id="submitBtn" disabled>Submit</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let contact = document.getElementById("contact").value.trim();
+
+      let isValid = true;
+
+      // Validate Name
+      if (!/^[A-Za-z ]{3,}$/.test(name)) {
+        document.getElementById("nameError").innerText = "Enter valid name (min 3 letters)";
+        isValid = false;
+      } else {
+        document.getElementById("nameError").innerText = "";
+      }
+
+      // Validate Email
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        document.getElementById("emailError").innerText = "Enter valid email";
+        isValid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      // Validate Contact
+      if (!/^\d{10}$/.test(contact)) {
+        document.getElementById("contactError").innerText = "Enter 10-digit number";
+        isValid = false;
+      } else {
+        document.getElementById("contactError").innerText = "";
+      }
+
+      // Enable/Disable Submit button
+      document.getElementById("submitBtn").disabled = !isValid;
+    }
+
+    // Prevent actual form submission (for demo)
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Form submitted successfully!");
+    });
+  </script>
+
+</body>
+</html>
